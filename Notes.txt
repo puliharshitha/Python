@@ -1,0 +1,1019 @@
+PYTHON NOTES 
+
+Python - 03-12-2026
+
+1.  Probability Distribution
+
+-   Probability distribution describes how likely different outcomes of
+    a random variable are.
+-   It helps understand and model uncertainty.
+
+2.  Probability Mass Function (PMF)
+
+-   PMF is used for discrete random variables.
+-   Discrete variables have countable values. Example:
+-   Number of heads when tossing a coin.
+-   Number of students in a class.
+
+3.  Probability Density Function (PDF)
+
+-   PDF is used for continuous random variables.
+-   Continuous variables can take values within a range. Example:
+-   Height
+-   Weight
+-   Temperature
+
+4.  Types of Probability Distributions
+
+Bernoulli Distribution - Has only two possible outcomes. - Usually
+represented as 1 or 0. - Example: Pass/Fail, Yes/No, Success/Failure,
+coin toss. Example: - Heads = 1 - Tails = 0
+
+Binomial Distribution - Counts the number of successes in a fixed number
+of independent trials. - Each trial has two possible outcomes. -
+Example: Tossing a coin 5 times and counting the number of heads. Key
+idea: - Bernoulli = one trial. - Binomial = multiple Bernoulli trials.
+
+Uniform Distribution - Every outcome in the specified range has an equal
+likelihood. - Example: A fair six-sided die where each number has
+probability 1/6. Key idea: - All possible outcomes are equally likely.
+
+Poisson Distribution - Models the number of times an event occurs in a
+fixed interval of time or space. - Usually used when events occur
+independently at an average rate. - Example: Number of customers
+arriving at a drive-through in 1 minute. Key idea: - Counts events
+during a fixed interval.
+
+5.  Normal Distribution
+
+-   A continuous probability distribution with a bell-shaped curve.
+-   Commonly occurs in natural measurements such as height, weight and
+    test scores.
+-   Mean, median and mode are equal in a perfectly symmetric normal
+    distribution.
+-   The curve is symmetric around the mean.
+
+Empirical Rule - Approximately 68% of observations fall within 1
+standard deviation of the mean. - Approximately 95% fall within 2
+standard deviations. - Approximately 99.7% fall within 3 standard
+deviations. - About 0.3% remain outside 3 standard deviations.
+
+Example: - If human height follows an approximately normal distribution,
+most heights are close to the average height.
+
+6.  Standard Normal Distribution
+
+-   A normal distribution with: Mean = 0 Standard deviation = 1
+-   A value can be converted to a standard score (Z-score). Formula: Z =
+    (X - mean) / standard deviation
+-   Z-score tells how many standard deviations a value is from the mean.
+
+7.  Inferential Statistics
+
+-   Inferential statistics uses a sample to draw conclusions or make
+    predictions about a larger population.
+-   It helps estimate population characteristics and test assumptions.
+    Example:
+-   Surveying a sample of people to estimate how many people in the
+    larger population prefer blue cars.
+
+8.  Sampling Techniques
+
+Simple Random Sampling - Every member of the population has an equal
+chance of being selected. Example: - Randomly selecting 50 students from
+a student database.
+
+Systematic Sampling - Select every kth member after choosing a starting
+point. Example: - Select every 10th customer from a customer list.
+
+Stratified Sampling - Divide the population into groups called strata
+and randomly sample from each group. Example: - Divide employees by
+department and select employees from each department.
+
+Cluster Sampling - Divide the population into groups or clusters and
+randomly select entire clusters. Example: - Select several schools and
+survey students within those selected schools.
+
+9.  Central Limit Theorem (CLT)
+
+-   The Central Limit Theorem states that, under common conditions, the
+    sampling distribution of the sample mean approaches a normal
+    distribution as the sample size becomes sufficiently large.
+-   It is important because it allows statistical inference about
+    population means even when the original population is not normally
+    distributed.
+
+10. True Positive
+
+-   The model predicts positive and the actual result is positive.
+    Example:
+-   A test correctly identifies a person who has a disease.
+
+11. True Negative
+
+-   The model predicts negative and the actual result is negative.
+    Example:
+-   A test correctly identifies a person who does not have a disease.
+
+12. Confidence Interval
+
+-   A confidence interval gives a range of plausible values for a
+    population parameter based on sample data.
+-   A higher confidence level generally produces a wider interval.
+    Example:
+-   A 95% confidence interval gives a method that, over repeated
+    sampling, captures the true parameter about 95% of the time.
+
+13. Type I and Type II Errors
+
+Type I Error - Rejecting a true null hypothesis. - Also called a false
+positive. Example: - A test indicates a condition is present when it is
+actually absent.
+
+Type II Error - Failing to reject a false null hypothesis. - Also called
+a false negative. Example: - A test indicates a condition is absent when
+it is actually present.
+
+14. Common Statistical Tests
+
+Z-Test - Used to test a population mean or proportion under conditions
+where a Z-based test is appropriate. - Uses the standard normal
+distribution and Z-values. - A Z-table can be used to find probabilities
+or critical values.
+
+T-Test - Commonly used for comparing means when population standard
+deviation is unknown and a t-distribution is appropriate. Types: -
+One-sample t-test: compares one sample mean with a known or hypothesized
+value. - Two-sample t-test: compares the means of two groups.
+
+ANOVA - Analysis of Variance. - Used to compare the means of three or
+more groups. - Tests whether there is evidence that at least one group
+mean differs.
+
+Chi-Square Test - Commonly used for categorical data. - Chi-square test
+of independence checks whether two categorical variables are associated.
+Example: - Checking whether car color preference is associated with
+gender.
+
+
+============================================================
+Python - 01-12-2026
+ETL, Data Loading and ETL vs ELT
+============================================================
+
+1. ETL
+- ETL = Extract, Transform, Load.
+- Extract data from different sources.
+- Transform by cleaning, standardizing and preparing data.
+- Load the processed data into the destination.
+
+2. Bronze Layer
+- Bronze layer stores raw/source data.
+- Data is generally kept close to its original form.
+- Used as the starting point for downstream processing.
+
+3. Silver Layer
+- Silver layer contains cleaned and transformed data.
+- Common tasks include cleaning, standardization and normalization.
+- Helps prepare reliable data for further analysis.
+
+4. Gold Layer
+- Gold layer contains business-ready data.
+- Used for reporting, analytics, dashboards and ML consumption.
+- Can contain facts, dimensions, marts and business-level data.
+
+5. Data Lake
+- Stores large amounts of raw or processed data.
+- Can contain structured and other forms of data.
+- Bronze data is commonly associated with the raw-data stage.
+
+6. Data Warehouse
+- Stores structured, organized data for analytics and reporting.
+- Silver/gold processing can prepare data for warehouse consumption.
+
+7. Data Consumption
+- Final processed data is consumed by BI tools, analytics applications and ML models.
+- Example: dashboards, reports and fraud-detection models.
+
+8. Full Load
+- Loads all available source data.
+- Suitable for smaller datasets or initial loading.
+- Can be more expensive when the source is very large.
+
+9. Incremental Load
+- Loads only new or changed data after the previous ETL run.
+- Reduces the amount of data processed.
+- Commonly used for recurring pipelines.
+
+10. CDC
+- CDC = Change Data Capture.
+- Monitors source changes such as inserts, updates and deletes.
+- Helps support incremental data loading.
+
+11. ETL vs ELT
+- ETL: Extract → Transform → Load.
+- Transformation happens before loading into the destination.
+- ELT: Extract → Load → Transform.
+- Transformation happens after data is loaded into the destination.
+- ETL is useful when data must be transformed before entering the target.
+- ELT is common with modern cloud data platforms that can transform large datasets after loading.
+
+
+============================================================
+Python - 24-11-2026
+Database Design
+============================================================
+
+1. Database Design
+- Database design defines how data is organized, related and stored.
+- Starts with business requirements and data needs.
+
+2. Conceptual Design
+- Identifies entities, relationships and business requirements.
+- Common output: ER diagram.
+
+3. Logical Design
+- Defines tables, attributes, keys, constraints and dependencies.
+- Produces the relational schema and data dictionary.
+
+4. Physical Design
+- Defines database-specific implementation details.
+- Includes data types, indexes, storage and executable DDL.
+
+5. Primary Key
+- Uniquely identifies each row.
+- Cannot contain NULL values.
+- A table normally has one selected primary key.
+
+6. Foreign Key
+- References an appropriate unique key in another or the same table.
+- Used to establish relationships between tables.
+
+7. Natural Key
+- Identifier derived from the business domain.
+- Example: a business identifier that already exists in the domain.
+
+8. Surrogate Key
+- An added identifier used to identify a row.
+- Usually has no business meaning.
+
+9. Composite Key
+- A key made from more than one column.
+- Useful when multiple columns together identify a row.
+
+10. Candidate Key
+- Any minimal set of columns capable of uniquely identifying a row.
+- Multiple candidate keys can exist.
+- One candidate key can be selected as the primary key.
+
+11. Functional Dependency
+- A → B means A determines B under the relation's rules.
+- Functional dependencies help guide normalization.
+
+12. Normalization
+- Organizes data to reduce redundancy and anomalies.
+- Helps improve consistency and maintainability.
+
+13. 1NF
+- Atomic values for the chosen domain.
+- No repeating groups.
+
+14. 2NF
+- Must satisfy 1NF.
+- Removes partial dependency on part of a candidate key.
+
+15. 3NF
+- Removes inappropriate transitive dependencies.
+- Non-key attributes should depend appropriately on the key.
+
+16. BCNF
+- Every determinant of a nontrivial functional dependency is a superkey.
+
+17. Data Anomalies
+- Update anomaly: repeated data must be changed in multiple places.
+- Insert anomaly: one fact cannot be added without another unrelated fact.
+- Delete anomaly: deleting one fact accidentally removes another useful fact.
+
+18. Denormalization
+- Intentionally introduces redundancy or derived data.
+- Can simplify analytical queries.
+- May increase storage and update-management work.
+
+19. OLTP
+- Online Transaction Processing.
+- Supports operational transactions and frequent inserts, updates and deletes.
+
+20. OLAP
+- Online Analytical Processing.
+- Supports analytical queries, aggregation and historical comparisons.
+
+21. Data Warehouse
+- Analytical repository integrating data from different sources.
+- Used for reporting, analytics and business intelligence.
+
+22. Data Mart
+- Data focused on a specific business subject or department.
+
+23. Warehouse Architecture
+- Sources → ETL → Warehouse → Data Marts → BI/Analytics/ML.
+
+
+============================================================
+Python - 20-11-2026
+Pandas and NumPy
+============================================================
+
+1. ETL with Python
+- ETL = Extract, Transform, Load.
+- Pandas helps clean and transform table-shaped data.
+- NumPy supports numerical arrays and calculations.
+
+2. DataFrame
+- DataFrame is a table-like pandas structure.
+- Contains rows and columns.
+
+3. Read CSV
+- pd.read_csv() loads CSV data into a DataFrame.
+
+4. Inspect Data
+- shape shows rows and columns.
+- head() shows the first rows.
+- tail() shows the last rows.
+- dtypes shows column data types.
+- isna().sum() checks missing values.
+- describe() provides summary statistics.
+
+5. Selection
+- df["Age"] selects a Series.
+- df[["Age", "Fare"]] selects multiple columns.
+- loc uses labels.
+- iloc uses integer positions.
+
+6. Boolean Filtering
+- Boolean masks select rows based on conditions.
+- Use & and | for combining pandas conditions.
+- Put individual comparisons in parentheses.
+
+7. Derived Columns
+- Assigning df["new_column"] creates or replaces a column.
+- Example: df["Family"] = df["SibSp"] + df["Parch"].
+
+8. Missing Values
+- isna() detects missing values.
+- dropna() removes missing data.
+- fillna() replaces missing data.
+- Do not automatically replace every missing value with zero.
+
+9. GroupBy
+- groupby() groups records by category.
+- Often followed by aggregation such as sum, mean or count.
+
+10. Concatenation
+- pd.concat() combines DataFrames.
+- axis=0 stacks rows.
+- axis=1 aligns objects side by side.
+
+11. Merge
+- pd.merge() matches DataFrames using keys.
+- Join types include inner, left, right and outer.
+- Check key uniqueness because many-to-many merges can create extra rows.
+
+12. NumPy
+- NumPy provides numerical arrays and mathematical operations.
+- Common alias: np.
+
+13. Visualization
+- Line chart: change over an ordered axis.
+- Bar chart: compare categories.
+- Histogram: numeric distribution.
+- Scatter plot: relationship between numeric features.
+- Box plot: median, quartiles and spread.
+- Heatmap: values across a matrix.
+
+14. Classification
+- Classification predicts categories/classes.
+- Diabetes example uses Outcome as the target.
+- Data preparation includes missing values, scaling and class-balance analysis.
+
+15. KNN
+- KNN = K-Nearest Neighbors.
+- Predicts using nearby training examples.
+- Scaling is important because distance-based models are sensitive to feature scales.
+
+16. Regression
+- Regression predicts numeric values.
+- Zomato example uses rating as a regression target.
+- R² is a regression metric and is not classification accuracy.
+
+17. Data Pipeline
+- Source → clean → transform → load → analyze → visualize.
+- ML/GenAI should use a usable, prepared dataset and pipeline.
+
+
+============================================================
+Python - 18-11-2026
+Inheritance and OOP Design
+============================================================
+
+1. Inheritance
+- Inheritance allows a class to reuse and specialize another class.
+- Models an is-a relationship.
+- Example: Student is a Person.
+
+2. super()
+- super() delegates to the next implementation according to the method resolution order.
+- Commonly used to initialize or reuse parent behavior.
+
+3. Method Overriding
+- A subclass defines a method with the same name as an inherited method.
+- The subclass implementation can provide specialized behavior.
+
+4. Multiple Inheritance
+- A class can inherit from multiple parent classes.
+- Example: class C(A, B).
+
+5. MRO
+- MRO = Method Resolution Order.
+- Defines the order Python follows when looking for methods and attributes.
+- C.__mro__ can be used to inspect it.
+
+6. *args
+- Collects extra positional arguments.
+- Stored as a tuple.
+
+7. **kwargs
+- Collects extra keyword arguments.
+- Stored as a dictionary.
+
+8. Encapsulation
+- Organizes state and operations behind an interface.
+- _name indicates internal use by convention.
+- __name triggers name mangling.
+
+9. Composition
+- Models a has-a relationship.
+- Example: a Car has an Engine.
+
+10. Polymorphism
+- Allows the same operation to work with different objects.
+- Example: + works with numbers and also concatenates strings/lists.
+
+11. Duck Typing
+- Focuses on whether an object supports the required behavior.
+- Does not require one exact concrete type.
+
+12. Decorator
+- A decorator receives a function and returns a replacement or enhanced function.
+- @announce is equivalent to replacing the function with announce(function).
+
+13. Dataclass
+- @dataclass can automatically generate methods such as an initializer and representation.
+- Useful for classes mainly storing data.
+
+14. __post_init__()
+- Runs after the dataclass-generated initializer.
+- Can be used for validation or additional initialization.
+
+15. Single Responsibility Principle
+- A class should have one coherent responsibility.
+- Focuses on reasons to change rather than a maximum line count.
+
+
+============================================================
+Python - 17-11-2026
+Classes and Objects
+============================================================
+
+1. Class
+- Class = blueprint/template used to create objects.
+- Contains attributes and methods.
+Code Example:
+class Student:
+    pass
+
+2. Instance
+- Instance = an actual object created from a class.
+Code Example:
+student1 = Student()
+student2 = Student()
+
+3. __init__()
+- Special method that runs automatically when an object is created.
+- Used to initialize object data.
+Code Example:
+def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+4. self
+- self refers to the current object/instance.
+- Used to access instance variables and methods.
+Code Example:
+self.name
+self.age
+
+5. __str__()
+- Gives a user-friendly representation of an object.
+- Used when printing an object.
+Code Example:
+def __str__(self):
+    return self.name
+
+6. __repr__()
+- Gives a developer/debug representation of an object.
+- Usually provides more detail.
+Code Example:
+def __repr__(self):
+    return f"Student('{self.name}', {self.age})"
+
+7. Arguments
+
+Positional Arguments
+- Passed according to position.
+- Order matters.
+Code Example:
+student("Harshitha", 25)
+
+Keyword Arguments
+- Passed using parameter names.
+- Parameter name matters.
+Code Example:
+student(name="Harshitha", age=25)
+
+8. Abstraction
+- Abstraction = hiding internal implementation details.
+- Shows only the necessary functionality.
+- Helps protect the implementation.
+Code Example:
+account.withdraw()
+→ User does not need to know the internal implementation.
+
+9. _ Single Underscore
+- Indicates internal/protected use by convention.
+- Python does not strictly prevent access.
+Code Example:
+self._salary = 50000
+
+10. __ Double Underscore
+- Indicates private-like access.
+- Python uses name mangling to make direct access harder.
+Code Example:
+self.__salary = 50000
+
+
+============================================================
+Python - 16-11-2026
+Files, Databases, Modules and Exceptions
+============================================================
+
+1. File Handling
+- Python can read, write and append files.
+- Use open() to work with files.
+
+2. File Modes
+- r = read.
+- w = write/overwrite.
+- a = append.
+- r+ = read and write an existing file.
+
+3. with open()
+- with manages the file lifetime.
+- The file is closed when the block exits.
+
+4. read()
+- Reads file content.
+- read(n) reads up to n characters in text mode.
+
+5. readline()
+- Reads the next line.
+- Repeated reads move through the file.
+
+6. readlines()
+- Reads remaining lines into a list.
+
+7. seek()
+- Changes the file position.
+- seek(0) moves to the beginning.
+
+8. Pandas File I/O
+- pd.read_csv() reads CSV.
+- to_csv() writes a DataFrame to CSV.
+- Other formats include Excel, JSON and Parquet.
+
+9. Database Connection
+- A connection object lets Python communicate with a database.
+- SQLite can use a local database file.
+
+10. SQL Execution
+- execute() submits SQL statements.
+- commit() saves transaction changes.
+- close() releases the connection.
+
+11. Parameterized SQL
+- Placeholders bind values safely.
+- Avoid building untrusted SQL by string concatenation.
+
+12. Module
+- A module is typically an importable .py file.
+- import allows code to be reused.
+
+13. Package
+- A package groups modules under an import namespace.
+
+14. Standard Library
+- Examples: math, random, datetime, os, sys and statistics.
+
+15. Exceptions
+- Exceptions are failures raised during execution.
+- try contains code that may fail.
+- except handles matching exceptions.
+- else runs when try succeeds.
+- finally is used for cleanup.
+
+16. Specific Exceptions
+- ValueError: invalid value for an operation.
+- FileNotFoundError: requested file does not exist.
+- OSError: operating-system-related failure.
+
+17. Input Validation
+- Convert and validate input inside try/except.
+- Do not use a variable after failed assignment/conversion.
+
+
+============================================================
+Python - 13-11-2026
+Functions, Iterators and Generators
+============================================================
+
+1. Function
+- A function groups reusable instructions.
+- Defined with def.
+- Called using its name and parentheses.
+
+2. Parameters and Arguments
+- Parameters are variables in the function definition.
+- Arguments are values supplied during the call.
+
+3. return
+- Sends a result back to the caller.
+- Ends that function call.
+
+4. print vs return
+- print displays output.
+- return provides a value for later use.
+- A function without an explicit return produces None.
+
+5. Conditional Functions
+- Functions can contain if/elif/else.
+- They can also contain loops.
+
+6. Iterator
+- An iterator tracks progress through values.
+- iter() obtains an iterator.
+- next() gets the next value.
+
+7. StopIteration
+- Raised when an iterator has no more values.
+
+8. Generator
+- A generator function uses yield.
+- Produces values lazily.
+- Saves its state between yields.
+
+9. yield vs return
+- yield pauses and resumes the generator.
+- return ends the function call.
+
+10. Lambda
+- lambda creates a small anonymous function.
+- Useful for short expressions.
+
+11. map()
+- Applies an operation to each value.
+- In Python 3, map returns an iterator.
+
+12. filter()
+- Keeps values that satisfy a condition.
+- Returns an iterator in Python 3.
+
+13. reduce()
+- Combines values into one accumulated result.
+- Imported from functools.
+- Use a clearer built-in such as sum() when appropriate.
+
+
+============================================================
+Python - 12-11-2026
+Tuples, Sets, Dictionaries and Copying
+============================================================
+
+1. Tuple
+- Tuple = ordered, immutable sequence.
+- Written using parentheses.
+- A one-item tuple needs a trailing comma.
+
+2. Tuple Methods
+- count() counts matching values.
+- index() finds the first matching position.
+
+3. Set
+- Set stores unique hashable elements.
+- Useful for membership checks and removing duplicates.
+- Empty set is set(), not {}.
+
+4. Set Methods
+- add() adds an element.
+- remove() raises KeyError if absent.
+- discard() ignores an absent element.
+- clear() empties the set.
+
+5. Set Operations
+- | = union.
+- & = intersection.
+- - = difference.
+- ^ = symmetric difference.
+
+6. Dictionary
+- Dictionary stores key-value pairs.
+- Keys must be unique and hashable.
+- Access is by key.
+
+7. Dictionary Update
+- Assigning an existing key replaces its value.
+- Adding a new key creates a new entry.
+
+8. Dictionary Views
+- keys() returns keys.
+- values() returns values.
+- items() returns key-value pairs.
+
+9. Dictionary Iteration
+- Iterating over a dictionary directly yields keys.
+- Use items() for key/value pairs.
+
+10. Dictionary Comprehension
+- Creates dictionaries using an expression and iteration.
+Code Example:
+squares = {n: n ** 2 for n in range(1, 4)}
+
+11. Character Frequency
+- Dictionary can count occurrences of characters.
+- Initialize a count for the first occurrence.
+- Increment the count for later occurrences.
+
+12. Assignment
+- alias = original creates another reference to the same object.
+- No new list is created.
+
+13. Shallow Copy
+- Creates a new outer container.
+- Nested mutable objects can still be shared.
+
+14. Deep Copy
+- Recursively copies nested objects.
+- Changes to nested mutable objects do not affect the original in the example.
+
+
+============================================================
+Python - 11-11-2026
+Strings and Lists
+============================================================
+
+1. String
+- String = immutable sequence of characters.
+- Supports indexing and slicing.
+
+2. Indexing
+- Positive indexes start at 0.
+- Negative indexes count from the end.
+- Invalid single indexes raise IndexError.
+
+3. Slicing
+- Syntax: sequence[start:stop:step].
+- Stop is excluded.
+- Slices can use negative steps.
+
+4. String Immutability
+- Individual characters cannot be replaced.
+- Operations create a new string.
+
+5. String Operations
+- + concatenates strings.
+- * repeats strings.
+
+6. String Methods
+- upper() converts to uppercase.
+- lower() converts to lowercase.
+- split() separates text.
+- count() counts matches.
+- find() returns the first matching position or -1.
+
+7. split()
+- Separates a string using a separator.
+- The separator is removed from the resulting pieces.
+
+8. partition()
+- Splits at the first separator.
+- Returns a three-item tuple.
+- Keeps the separator as the middle item.
+
+9. Character Checks
+- isalpha() checks letters.
+- isdigit() checks digits.
+- isalnum() checks letters/digits.
+- islower() checks lowercase.
+- isupper() checks uppercase.
+- istitle() checks title-case formatting.
+
+10. List
+- List = ordered, mutable sequence.
+- Allows duplicate values and different types.
+
+11. append()
+- Adds one item to the end.
+- A list passed to append remains one nested item.
+
+12. extend()
+- Adds each item from an iterable.
+- Can add multiple elements individually.
+
+13. insert()
+- Inserts an item at a specified position.
+
+14. pop()
+- Removes and returns an item.
+- pop() removes the last item.
+- pop(i) removes the item at index i.
+
+15. remove()
+- Removes the first equal value.
+- Raises ValueError if the value is absent.
+
+16. sort() and reverse()
+- sort() sorts a list in place.
+- reverse() reverses a list in place.
+- These methods return None.
+
+17. Nested Lists
+- A list can contain other lists.
+- Use multiple indexes to access deeper levels.
+
+18. List Comprehension
+- Creates a new list using an expression and iteration.
+- Can include a filter with if.
+
+
+============================================================
+Python - 10-11-2026
+Loops
+============================================================
+
+1. for Loop
+- Iterates over an iterable.
+- Useful for processing each item in a sequence.
+
+2. while Loop
+- Repeats while a condition is True.
+- Condition is checked before each iteration.
+
+3. range()
+- Generates a sequence of numbers.
+- Stop value is excluded.
+- Syntax: range(start, stop, step).
+
+4. range Examples
+- range(5) → 0, 1, 2, 3, 4.
+- range(1, 6) → 1, 2, 3, 4, 5.
+- range(2, 11, 2) → even values from 2 to 10.
+
+5. break
+- Immediately exits the nearest enclosing loop.
+
+6. continue
+- Skips the rest of the current iteration.
+- Continues with the next iteration.
+
+7. pass
+- Placeholder that performs no operation.
+- Does not exit or skip a loop.
+
+8. Infinite Loop
+- Can occur when the condition of a while loop never becomes False.
+- Update the state used by the condition when necessary.
+
+9. Nested Loops
+- A loop can contain another loop.
+- Useful for processing nested structures such as matrices.
+
+
+============================================================
+Python - 09-11-2026
+Python Basics
+============================================================
+
+1. Python
+- Python is a general-purpose programming language.
+- Used for automation, applications, data processing and analysis.
+
+2. Python and SQL
+- SQL is mainly used to query and manage relational data.
+- Python can retrieve, transform and apply application logic to data.
+
+3. Execution Flow
+- Ordinary statements execute in order.
+- Conditions, loops and function calls change execution flow.
+
+4. Comments
+- A comment starts with #.
+- Comments explain code and are not executed.
+
+5. Indentation
+- Indentation defines code blocks.
+- Four spaces are commonly used.
+
+6. Variables
+- A variable name refers to an object.
+- = assigns/rebinds a reference.
+- == compares values.
+
+7. Naming Rules
+- Names are case-sensitive.
+- Use meaningful snake_case names.
+- Names cannot begin with a digit.
+- Keywords such as if and for cannot be variable names.
+- Avoid shadowing built-ins such as list, sum, str and print.
+
+8. Dynamic Typing
+- Variable names do not need a fixed declared type.
+- The objects referenced by names still have types.
+
+9. Strong Typing
+- Python does not automatically combine incompatible types in every operation.
+- Example: "Age: " + 25 raises TypeError.
+- str(25) can explicitly convert the number to text.
+
+10. Basic Data Types
+- int = integer.
+- float = floating-point number.
+- complex = complex number.
+- bool = Boolean.
+- str = string/text.
+
+11. Type Conversion
+- int() converts appropriate values to integers.
+- float() converts appropriate values to floating-point numbers.
+- str() converts a value to text.
+- int(3.9) becomes 3 by truncation toward zero.
+
+12. Boolean Conversion
+- bool(0) → False.
+- bool("") → False.
+- bool([]) → False.
+- bool("False") → True because the string is nonempty.
+
+13. Strings
+- Strings can use single or double quotes.
+- Escape characters when needed.
+- \n creates a newline.
+- \t creates a tab.
+
+14. f-Strings
+- f"{name} scored {marks}" inserts evaluated expressions into text.
+- Useful for readable formatted messages.
+
+15. Arithmetic Operators
+- + addition.
+- - subtraction.
+- * multiplication.
+- / division.
+- // floor division.
+- % remainder.
+- ** exponentiation.
+
+16. Comparison Operators
+- == equal.
+- != not equal.
+- < less than.
+- <= less than or equal.
+- > greater than.
+- >= greater than or equal.
+
+17. Logical Operators
+- and requires both conditions to be true.
+- or requires at least one condition to be true.
+- not reverses a Boolean truth value.
+
+18. Conditional Statements
+- if checks a condition.
+- elif checks another condition if previous conditions were false.
+- else handles the remaining case.
+- Only the first matching branch in an if/elif/else chain executes.
+
+19. Nested Conditions
+- An if can contain another if.
+- Indentation determines which block an else belongs to.
+
+20. Important Operators
+- = assigns a value/reference.
+- == compares values.
+- += updates a variable using its existing value.
