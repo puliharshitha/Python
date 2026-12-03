@@ -156,10 +156,7 @@ Example: - Checking whether car color preference is associated with
 gender.
 
 
-============================================================
 Python - 01-12-2026
-ETL, Data Loading and ETL vs ELT
-============================================================
 
 1. ETL
 - ETL = Extract, Transform, Load.
@@ -219,10 +216,7 @@ ETL, Data Loading and ETL vs ELT
 - ELT is common with modern cloud data platforms that can transform large datasets after loading.
 
 
-============================================================
 Python - 24-11-2026
-Database Design
-============================================================
 
 1. Database Design
 - Database design defines how data is organized, related and stored.
@@ -318,10 +312,7 @@ Database Design
 - Sources → ETL → Warehouse → Data Marts → BI/Analytics/ML.
 
 
-============================================================
 Python - 20-11-2026
-Pandas and NumPy
-============================================================
 
 1. ETL with Python
 - ETL = Extract, Transform, Load.
@@ -410,10 +401,7 @@ Pandas and NumPy
 - ML/GenAI should use a usable, prepared dataset and pipeline.
 
 
-============================================================
 Python - 18-11-2026
-Inheritance and OOP Design
-============================================================
 
 1. Inheritance
 - Inheritance allows a class to reuse and specialize another class.
@@ -479,10 +467,7 @@ Inheritance and OOP Design
 - Focuses on reasons to change rather than a maximum line count.
 
 
-============================================================
 Python - 17-11-2026
-Classes and Objects
-============================================================
 
 1. Class
 - Class = blueprint/template used to create objects.
@@ -561,10 +546,7 @@ Code Example:
 self.__salary = 50000
 
 
-============================================================
 Python - 16-11-2026
-Files, Databases, Modules and Exceptions
-============================================================
 
 1. File Handling
 - Python can read, write and append files.
@@ -640,10 +622,7 @@ Files, Databases, Modules and Exceptions
 - Do not use a variable after failed assignment/conversion.
 
 
-============================================================
 Python - 13-11-2026
-Functions, Iterators and Generators
-============================================================
 
 1. Function
 - A function groups reusable instructions.
@@ -702,10 +681,7 @@ Functions, Iterators and Generators
 - Use a clearer built-in such as sum() when appropriate.
 
 
-============================================================
 Python - 12-11-2026
-Tuples, Sets, Dictionaries and Copying
-============================================================
 
 1. Tuple
 - Tuple = ordered, immutable sequence.
@@ -774,10 +750,7 @@ squares = {n: n ** 2 for n in range(1, 4)}
 - Changes to nested mutable objects do not affect the original in the example.
 
 
-============================================================
 Python - 11-11-2026
-Strings and Lists
-============================================================
 
 1. String
 - String = immutable sequence of characters.
@@ -863,10 +836,7 @@ Strings and Lists
 - Can include a filter with if.
 
 
-============================================================
 Python - 10-11-2026
-Loops
-============================================================
 
 1. for Loop
 - Iterates over an iterable.
@@ -906,10 +876,7 @@ Loops
 - Useful for processing nested structures such as matrices.
 
 
-============================================================
 Python - 09-11-2026
-Python Basics
-============================================================
 
 1. Python
 - Python is a general-purpose programming language.
